@@ -1,0 +1,59 @@
+relationship 4e70bdfb-84b8-4df8-a6ca-1e668c1a5862
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.Registration_Date
+	toColumn: LocalDateTable_467793a7-1e24-418e-97a0-04d3f2b5f6dc.Date
+
+relationship cf0c8c79-b057-42ac-a856-886cedeb50b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.EffectiveStartDate
+	toColumn: LocalDateTable_568694de-5564-4e5f-b7e9-5883e7725556.Date
+
+relationship 1c4898b5-5cfa-4000-95c9-3dc50575530f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.EffectiveEndDate
+	toColumn: LocalDateTable_52deb8f4-cb06-4ee9-88d9-94a42fe81944.Date
+
+relationship 70713993-1b93-4baf-b775-23c746be63aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_d04926f8-f5d3-4e79-a63c-60ef6ae0c1af.Date
+
+relationship AutoDetected_ba132f81-dc83-4911-95da-090b7da47561
+	fromColumn: DimCustomer.City
+	toColumn: DimGeography.City
+
+relationship 10366047-d274-4f99-87e7-5f7110ee2f88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProducts.EffectiveStartDate
+	toColumn: LocalDateTable_01c6a86b-83c4-4fa4-9020-d2d80bf91cc2.Date
+
+relationship 64b645d6-6457-4831-bd92-d91b9fb09503
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProducts.EffectiveEndDate
+	toColumn: LocalDateTable_bfe94afd-a866-4f26-876d-abdec082fd98.Date
+
+relationship AutoDetected_6426d40f-050a-4ac0-9968-5365a75bdfff
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship AutoDetected_9f81ed4b-6c38-4a12-82ff-0ad8fa8166ce
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_7b72dbfa-c29b-43e2-ad4b-0bfd5c9a8788
+	isActive: false
+	fromColumn: FactSales.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship AutoDetected_fd047461-1faf-4565-99cd-60aa065945e5
+	fromColumn: FactSales.OrderStatusKey
+	toColumn: DimOrderStatus.OrderStatusKey
+
+relationship AutoDetected_3211927a-080e-4d26-9c8a-aa40f15b9ecc
+	fromColumn: FactSales.PaymentKey
+	toColumn: DimPayment.PaymentKey
+
+relationship AutoDetected_c041736f-3ce1-49dc-b2bc-f2264e81496c
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProducts.ProductKey
+

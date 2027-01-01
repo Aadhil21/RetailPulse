@@ -1,0 +1,137 @@
+table DimDate
+	lineageTag: 1c61d1e0-0655-45aa-97c2-6d20bb3db137
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5367b6f-a1a5-468b-8e84-d0cbe1de2f56
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 70713993-1b93-4baf-b775-23c746be63aa
+			defaultHierarchy: LocalDateTable_d04926f8-f5d3-4e79-a63c-60ef6ae0c1af.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fa2323ba-6cc5-49f7-bf5f-af3e3f3472a8
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 427e62ec-4de6-476d-bb5a-9cc6b6eb5672
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: a924dfcb-cba7-45d3-81a1-119d9923e10b
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fe1e533-8282-43c1-8019-eaab71d44351
+		summarizeBy: sum
+		sourceColumn: QuarterNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 37a08fef-5d01-419b-bd61-8f3cb6ebb3ff
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 300465ef-831a-4ac8-a845-0e01cbba3b02
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		lineageTag: c915b345-2746-46d7-9aa9-7261c9496913
+		summarizeBy: none
+		sourceColumn: MonthShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: fe94d70e-b173-4b20-bd40-da8661ae894c
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 977efc75-c2b4-4529-aa0d-da98a9668090
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 8053ea27-7724-44f7-97cc-600ae6f87333
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: a8aff0d4-8fe9-4c55-8a54-e068585d8094
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 46130467-fc08-468e-a05b-abb6307aed2a
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\rp_gold_dim_date.csv"), [Delimiter = ",", Columns = 13, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}, {"DateKey", Int64.Type}, {"Year", Int64.Type}, {"Quarter", type text}, {"QuarterNumber", Int64.Type}, {"Month", type text}, {"MonthNumber", Int64.Type}, {"MonthShort", type text}, {"Week", Int64.Type}, {"Day", Int64.Type}, {"DayOfWeek", type text}, {"DayOfWeekNumber", Int64.Type}, {"IsWeekend", type logical}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

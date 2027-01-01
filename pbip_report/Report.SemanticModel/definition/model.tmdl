@@ -1,0 +1,40 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform file from gold'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform file from gold\Helper queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Sample file","Parameter","Transform Sample file","Transform file","DimCustomer","DimDate","DimGeography","DimOrderStatus","DimPayment","DimProducts","FactSales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCustomer
+ref table DateTableTemplate_f1ffbc5b-515d-4dbd-9e25-7cf6bb1211d7
+ref table LocalDateTable_467793a7-1e24-418e-97a0-04d3f2b5f6dc
+ref table LocalDateTable_568694de-5564-4e5f-b7e9-5883e7725556
+ref table LocalDateTable_52deb8f4-cb06-4ee9-88d9-94a42fe81944
+ref table DimDate
+ref table LocalDateTable_d04926f8-f5d3-4e79-a63c-60ef6ae0c1af
+ref table DimGeography
+ref table DimOrderStatus
+ref table DimPayment
+ref table DimProducts
+ref table LocalDateTable_01c6a86b-83c4-4fa4-9020-d2d80bf91cc2
+ref table LocalDateTable_bfe94afd-a866-4f26-876d-abdec082fd98
+ref table FactSales
+
+ref cultureInfo en-US
+

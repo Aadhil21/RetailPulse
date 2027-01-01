@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "customers.csv": "data\\bronze\\rp_bronze_customers.csv",
+    "products.csv": "data\\bronze\\rp_bronze_products.csv",
+    "sales.csv": "data\\bronze\\rp_bronze_sales.csv",
+    "mapping.csv": "data\\bronze\\rp_bronze_geography_mapping.csv"
+  },
+  "row_counts": {
+    "customers.csv": 40000,
+    "products.csv": 2000,
+    "sales.csv": 250000,
+    "mapping.csv": 9
+  },
+  "checksums": {
+    "customers.csv": "f31f34f8fbd5da7dba9a20ae79d8ff2689949589fa376c21016ff8ac73a2fe12",
+    "products.csv": "25ba10371cf031339cbbc5ff1d53ed69685e39a8e6d1a3b55673b2d6e2f51be7",
+    "sales.csv": "84b81be8a56ceb7b8580ce2d6bd14b88a853cd2d18190502af32fe8044ddd2ee",
+    "mapping.csv": "d5d71ec5fc133f8a43e998fbfc3a1cfa68dfaad494e438a1c556f53c09394c91"
+  }
+}

@@ -1,0 +1,5 @@
+PaymentKey,Payment_Mode
+1,COD
+2,Credit Card
+3,Debit Card
+4,GPay

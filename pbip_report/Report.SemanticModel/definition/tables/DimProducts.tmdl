@@ -1,0 +1,176 @@
+table DimProducts
+	lineageTag: 75208c55-4ebd-42ff-a5b9-de1cec0c28f4
+
+	column Product_ID
+		dataType: string
+		lineageTag: fd6e93d8-cf13-4820-8861-7b7a6d7ab123
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: f664ee69-14d0-4550-96d0-838e74d1b3a4
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6b4dc54d-7554-4b20-b097-71b611077c34
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 3ecb5780-da36-4932-a384-ee36ce9b9504
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Original_Price
+		dataType: double
+		lineageTag: 318900ed-2592-49f5-834c-a4e190b821b1
+		summarizeBy: sum
+		sourceColumn: Original_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount_Percent
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eaaeaf6-7259-4022-b1d4-462da1977f42
+		summarizeBy: sum
+		sourceColumn: Discount_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount_Amount
+		dataType: double
+		lineageTag: e90b4015-8842-4d0d-880c-23a40b5b1d01
+		summarizeBy: sum
+		sourceColumn: Discount_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Selling_Price
+		dataType: double
+		lineageTag: c33a338f-f0a1-4058-bd0a-708d8dd8e6c8
+		summarizeBy: sum
+		sourceColumn: Selling_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stock_Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: ef5fefe5-7e2d-4987-ab16-adce8f979b9d
+		summarizeBy: sum
+		sourceColumn: Stock_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight_kg
+		dataType: double
+		lineageTag: d4505d8c-9509-4c10-b6c4-4a28c072d5d9
+		summarizeBy: sum
+		sourceColumn: Weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Avg_Rating
+		dataType: double
+		lineageTag: a4167963-82aa-4769-87b0-224d7faecd0e
+		summarizeBy: sum
+		sourceColumn: Avg_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Reviews
+		dataType: int64
+		formatString: 0
+		lineageTag: d1df2d2d-1a28-4393-b35a-6237d4eb24ba
+		summarizeBy: sum
+		sourceColumn: Total_Reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 898b015a-6614-463b-9fb4-f69686f6e279
+		summarizeBy: none
+		sourceColumn: EffectiveStartDate
+
+		variation Variation
+			isDefault
+			relationship: 10366047-d274-4f99-87e7-5f7110ee2f88
+			defaultHierarchy: LocalDateTable_01c6a86b-83c4-4fa4-9020-d2d80bf91cc2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EffectiveEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59ea452f-cfad-4932-aca7-cda80a5bd4d7
+		summarizeBy: none
+		sourceColumn: EffectiveEndDate
+
+		variation Variation
+			isDefault
+			relationship: 64b645d6-6457-4831-bd92-d91b9fb09503
+			defaultHierarchy: LocalDateTable_bfe94afd-a866-4f26-876d-abdec082fd98.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsCurrent
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d27a4c63-2552-4ff4-a804-9abab627640e
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bcc8cc5-81bd-4208-9219-253ccb4142ea
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProducts = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\rp_gold_dim_product.csv"), [Delimiter = ",", Columns = 16, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Product_ID", type text}, {"Product_Name", type text}, {"Category", type text}, {"Brand", type text}, {"Original_Price", type number}, {"Discount_Percent", Int64.Type}, {"Discount_Amount", type number}, {"Selling_Price", type number}, {"Stock_Quantity", Int64.Type}, {"Weight_kg", type number}, {"Avg_Rating", type number}, {"Total_Reviews", Int64.Type}, {"EffectiveStartDate", type date}, {"EffectiveEndDate", type date}, {"IsCurrent", type logical}, {"ProductKey", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,167 @@
+table DimCustomer
+	lineageTag: dfa6605a-ae33-41eb-aac1-23786a1fa100
+
+	column Customer_ID
+		dataType: string
+		lineageTag: cd360fde-8f42-4053-a16b-31656cc15103
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 4f4e42cb-a6dc-4535-b1a3-5fb7de5535c8
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: ce768313-d847-473e-ba8c-ef815e8084a3
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Group
+		dataType: string
+		lineageTag: 369c85fe-6c59-4b04-9ec7-bb947d75cadb
+		summarizeBy: none
+		sourceColumn: Age_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: ad3c9864-ae9e-4d53-a021-e011014952ef
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Registration_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 803ad461-8f0d-43e4-9800-265e3459b6a9
+		summarizeBy: none
+		sourceColumn: Registration_Date
+
+		variation Variation
+			isDefault
+			relationship: 4e70bdfb-84b8-4df8-a6ca-1e668c1a5862
+			defaultHierarchy: LocalDateTable_467793a7-1e24-418e-97a0-04d3f2b5f6dc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Customer_Tier
+		dataType: string
+		lineageTag: 359f2a94-d757-4d6b-886f-a13e749bfb0e
+		summarizeBy: none
+		sourceColumn: Customer_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 4950430e-d3e0-496b-a713-d7bf788ee9a5
+		summarizeBy: sum
+		sourceColumn: Total_Orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Spent
+		dataType: double
+		lineageTag: f09278d4-ea6b-48a1-a3e2-4762402e0877
+		summarizeBy: sum
+		sourceColumn: Total_Spent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column District
+		dataType: string
+		lineageTag: d3f03f9e-548c-4841-8764-ee38379380e7
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: 7bad5d0c-a041-4a50-b98d-d05ef4d0c787
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0d15266-9703-472e-ac0b-ded6f07bcbab
+		summarizeBy: none
+		sourceColumn: EffectiveStartDate
+
+		variation Variation
+			isDefault
+			relationship: cf0c8c79-b057-42ac-a856-886cedeb50b1
+			defaultHierarchy: LocalDateTable_568694de-5564-4e5f-b7e9-5883e7725556.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 161bdfe8-168f-4740-a906-f77c00c551db
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d5cbe945-6d15-4756-ba86-36c819caab85
+		summarizeBy: none
+		sourceColumn: EffectiveEndDate
+
+		variation Variation
+			isDefault
+			relationship: 1c4898b5-5cfa-4000-95c9-3dc50575530f
+			defaultHierarchy: LocalDateTable_52deb8f4-cb06-4ee9-88d9-94a42fe81944.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsCurrent
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 34fd603e-8222-472f-9ace-73ce7ffcfff9
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\rp_gold_dim_customer.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Customer_ID", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"Age_Group", type text}, {"City", type text}, {"Registration_Date", type date}, {"Customer_Tier", type text}, {"Total_Orders", Int64.Type}, {"Total_Spent", type number}, {"District", type text}, {"Province", type text}, {"EffectiveStartDate", type date}, {"CustomerKey", Int64.Type}, {"EffectiveEndDate", type date}, {"IsCurrent", type logical}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

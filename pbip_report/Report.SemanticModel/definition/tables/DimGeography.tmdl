@@ -1,0 +1,50 @@
+table DimGeography
+	lineageTag: 450fbdf3-88f9-4bf3-895a-f6a28f1564dc
+
+	column GeographyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cda09940-c600-4d88-a99e-9bb5ac4760a7
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5dac3b70-65dc-4131-b961-de24d0bff362
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: 895faad6-4864-4240-a326-58df8f38d062
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: 25bf351e-261c-4d8b-a222-6099a5fae100
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimGeography = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\rp_gold_dim_geography.csv"), [Delimiter = ",", Columns = 4, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"GeographyKey", Int64.Type}, {"City", type text}, {"District", type text}, {"Province", type text}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

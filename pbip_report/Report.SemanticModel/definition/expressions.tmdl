@@ -1,0 +1,47 @@
+expression 'Sample file' =
+		let
+		  Source = Folder.Files("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold"),
+		  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		  Navigation = #"Filtered hidden files"{[#"Folder Path" = "D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\", Name = "rp_gold_fact_sales.csv"]}[Content]
+		in
+		  Navigation
+	lineageTag: e6f1a8b2-f65c-41bb-ba5a-ab686c6bee95
+	queryGroup: 'Transform file from gold\Helper queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter =
+		let
+		  Parameter = #"Sample file" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type binary, BinaryIdentifier = #"Sample file"]
+		in
+		  Parameter
+	lineageTag: 1d35698e-c69b-4da3-8237-89b52f41a1da
+	queryGroup: 'Transform file from gold\Helper queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample file' =
+		let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+	lineageTag: d06f30fb-98bc-4503-b0b7-278ddfa51175
+	queryGroup: 'Transform file from gold'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform file' =
+		let
+		    Source = (Parameter as binary) => let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+		in
+		    Source
+	lineageTag: c92e891b-9b4e-4424-8963-78234465f5f6
+	queryGroup: 'Transform file from gold\Helper queries'
+
+	annotation PBI_ResultType = Function
+

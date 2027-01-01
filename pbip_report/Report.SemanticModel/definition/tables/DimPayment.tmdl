@@ -1,0 +1,34 @@
+table DimPayment
+	lineageTag: cca81aed-b53f-49ce-afef-e47fcbc09aac
+
+	column PaymentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f3a0b2b-e43a-4bfb-b7ee-c2f05cf5960b
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Mode
+		dataType: string
+		lineageTag: 0e687ab8-92db-4185-853f-5bab197c4333
+		summarizeBy: none
+		sourceColumn: Payment_Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPayment = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\rp_gold_dim_payment.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"PaymentKey", Int64.Type}, {"Payment_Mode", type text}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

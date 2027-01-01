@@ -1,0 +1,6 @@
+Order_ID,Customer_ID,Product_ID,Order_Date,Order_Time,Delivery_Date,Quantity,Unit_Price,Order_Value,Shipping_Cost,Coupon_Code,Coupon_Discount,Total_Amount,Payment_Mode,Order_Status,Rating,Review_Text,City,Customer_Age,Customer_Age_Group,District,Province,Rejected_Reason
+ORD0000084205,CUST00032702,PROD000209,2026-06-26,23:15:00,2026-07-01,1,35.57,35.57,62.36,DIWALI100,100.0,-2.07,GPay,Delivered,4.0,Good product,Batticaloa,60,56-65,Batticaloa,Eastern,negative_numeric_value
+ORD0000182884,CUST00012430,PROD000978,2026-01-22,19:32:00,2026-01-24,1,26.13,26.13,52.31,DIWALI100,100.0,-21.56,COD,Delivered,5.0,Excellent product!,Badulla,38,36-45,Badulla,Uva,negative_numeric_value
+ORD0000207696,CUST00027671,PROD000978,2026-03-07,00:19:00,2026-03-10,1,26.13,26.13,62.56,DIWALI100,100.0,-11.31,GPay,Delivered,5.0,Highly recommended!,Gampaha,60,56-65,Gampaha,Western,negative_numeric_value
+ORD0000216235,CUST00032966,PROD000978,2025-05-19,00:46:00,2025-05-25,1,26.13,26.13,57.4,DIWALI100,100.0,-16.47,COD,Delivered,4.0,Good product,Gampaha,51,46-55,Gampaha,Western,negative_numeric_value
+ORD0000249821,CUST00010179,PROD000209,2025-03-26,07:04:00,2025-03-31,1,35.57,35.57,52.45,DIWALI100,100.0,-11.98,GPay,Cancelled,,,Vavuniya,43,36-45,Vavuniya,Northern,negative_numeric_value

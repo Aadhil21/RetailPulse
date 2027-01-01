@@ -1,0 +1,308 @@
+table FactSales
+	lineageTag: 58855301-a5c6-4ee9-a890-5fe4056d4a62
+
+	measure 'Gross Sales' = SUM(FactSales[Order_Value])
+		lineageTag: 4a5453ec-0fff-4cd4-9f1d-6877f85cfd96
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales' = SUM(FactSales[Total_Amount])
+		lineageTag: 0008c188-9784-4de5-b60f-969e9a48510e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Revenue' = [Net Sales]
+		lineageTag: 18f2540f-b107-40aa-86d1-293232aa441d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactSales[OrderKey])
+		formatString: 0
+		lineageTag: f9473705-fd98-4310-bb55-13594e6039b3
+
+	measure 'Total Units Sold' = SUM(FactSales[Quantity])
+		formatString: 0
+		lineageTag: 582d4aca-7725-4af4-a166-d1d0aca0eb44
+
+	measure 'Average Order Value' = DIVIDE([Net Sales],[Total Orders])
+		lineageTag: eef3c626-2749-4268-a39f-23fee6995beb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Customers' = DISTINCTCOUNT(DimCustomer[Customer_ID])
+		formatString: 0
+		lineageTag: 9f514bf0-b728-496c-9105-eff21b882333
+
+	measure 'Average Discount' = AVERAGE(FactSales[Coupon_Discount])
+		lineageTag: 73a17b04-7686-4742-9072-883272453c27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount Amount' = SUM(FactSales[Coupon_Discount])
+		lineageTag: b70dd60b-79fc-445d-b994-2a623111fca5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross-to-Net Difference' = [Gross Sales]-[Net Sales]
+		lineageTag: 64be27ba-ac10-4489-81ff-ee253ea0801d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Previous Month' =
+			
+			CALCULATE ( [Total Revenue], DATEADD ( DimDate[Date], -1, MONTH ) )
+		lineageTag: 10f5db23-f476-46d7-854e-99e3d3b96cb5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Month-over-Month Growth' =
+			
+			DIVIDE ( [Total Revenue] - [Revenue Previous Month], [Revenue Previous Month] )
+		lineageTag: 5624b19e-61ba-4dfc-9244-25c3173cbe0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Previous Year' =
+			
+			CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		lineageTag: ba6dbad6-fb5e-4d1f-8d7d-3a508b71c4ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Year-over-Year Growth' =
+			
+			DIVIDE ( [Total Revenue] - [Revenue Previous Year], [Revenue Previous Year] )
+		lineageTag: 745cdd9e-5856-4223-908c-64fdbb079125
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Repeat Customer Rate' =
+			
+			VAR RepeatCustomers =
+			    CALCULATE (
+			        DISTINCTCOUNT ( DimCustomer[Customer_ID] ),
+			        FILTER (
+			            VALUES ( DimCustomer[Customer_ID] ),
+			            CALCULATE ( DISTINCTCOUNT ( FactSales[OrderKey] ) ) > 1
+			        )
+			    )
+			VAR AllCustomers = DISTINCTCOUNT ( DimCustomer[Customer_ID] )
+			RETURN DIVIDE ( RepeatCustomers, AllCustomers )
+		lineageTag: b9ff3abd-d788-458a-a327-c7b1f84190d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Customer Lifetime Value' =
+			
+			SUMX (
+			    VALUES ( DimCustomer[Customer_ID] ),
+			    CALCULATE ( [Total Revenue] )
+			)
+		lineageTag: 52ec41d9-fa85-44a4-a9ef-0dad4ed18322
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancellation Rate' =
+			
+			DIVIDE (
+			    CALCULATE ( [Total Orders], DimOrderStatus[Order_Status] = "Cancelled" ),
+			    [Total Orders]
+			)
+		lineageTag: e2ba8928-ea2e-44cc-b105-2a2d5345d488
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Delivery Days' = ```
+			
+			AVERAGEX (
+			    FactSales,
+			    VAR OrderDateKey = FactSales[DateKey]
+			    VAR DeliveryDateKey = FactSales[Delivery_DateKey]
+			    VAR OrderDate =
+			        DATE (
+			            INT ( OrderDateKey / 10000 ),
+			            INT ( MOD ( OrderDateKey, 10000 ) / 100 ),
+			            MOD ( OrderDateKey, 100 )
+			        )
+			    VAR DeliveryDate =
+			        DATE (
+			            INT ( DeliveryDateKey / 10000 ),
+			            INT ( MOD ( DeliveryDateKey, 10000 ) / 100 ),
+			            MOD ( DeliveryDateKey, 100 )
+			        )
+			    RETURN
+			        IF (
+			            ISBLANK ( OrderDateKey ) || ISBLANK ( DeliveryDateKey ),
+			            BLANK (),
+			            DATEDIFF ( OrderDate, DeliveryDate, DAY )
+			        )
+			)
+			
+			```
+		lineageTag: cb314f9b-2a7d-459b-892c-5881ff2ebde1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Customers' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactSales[CustomerKey] ),
+			    KEEPFILTERS ( DimOrderStatus[Order_Status] <> "Cancelled" )
+			)
+		formatString: 0
+		lineageTag: af8359bc-da0a-4094-a95a-ee6a138f8a58
+
+	column OrderKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9552d7be-7ee2-4c86-9ea1-3130330f357e
+		summarizeBy: count
+		sourceColumn: OrderKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: eb517803-ec91-4102-932b-1fcef3f9dd86
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Price
+		dataType: double
+		lineageTag: 8304f07d-fbb5-446c-acb0-fd6b0293e5db
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Order_Value
+		dataType: double
+		lineageTag: 3d61a459-4a7f-4f80-bc41-bb77edce7f62
+		summarizeBy: sum
+		sourceColumn: Order_Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Shipping_Cost
+		dataType: double
+		lineageTag: 7599d994-1ed4-47a0-8be2-ca0944e55b04
+		summarizeBy: sum
+		sourceColumn: Shipping_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coupon_Discount
+		dataType: double
+		lineageTag: 12e44035-910e-4cb6-ac33-1e3444e143ad
+		summarizeBy: sum
+		sourceColumn: Coupon_Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Amount
+		dataType: double
+		lineageTag: cd50d0e6-4d27-418b-9a66-e41a36106f7b
+		summarizeBy: sum
+		sourceColumn: Total_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: c985ccfe-9a11-4501-bda7-d57c6a341ffe
+		summarizeBy: sum
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 316f3b79-f641-418a-a0ef-9fad4e0003e2
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b8067586-2454-423e-b713-17bf02d689b8
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d673cfa9-9cc5-442f-875e-9f39f9dd41ec
+		summarizeBy: count
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f010c0ec-d1a7-4bdd-800e-6232e747cf20
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderStatusKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b64af7e-dff6-4359-9bbf-bf96287ebcf8
+		summarizeBy: none
+		sourceColumn: OrderStatusKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 05d18a7b-e78c-4d61-a48b-9c6c843ad68d
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Delivery_DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ff9f984-f07f-4ac0-b1ae-e1aaa6d7a908
+		summarizeBy: count
+		sourceColumn: Delivery_DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Aadhil\Projects\DialogFinance\BI DEV\RetailPulse\data\gold\rp_gold_fact_sales.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"OrderKey", Int64.Type}, {"Quantity", Int64.Type}, {"Unit_Price", type number}, {"Order_Value", type number}, {"Shipping_Cost", type number}, {"Coupon_Discount", type number}, {"Total_Amount", type number}, {"Rating", Int64.Type}, {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"PaymentKey", Int64.Type}, {"OrderStatusKey", Int64.Type}, {"DateKey", Int64.Type}, {"Delivery_DateKey", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
